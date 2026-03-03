@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 align="center">Task Manager</h1>
+        
+        <div class="stats-bar">
+            <div class="stat"><span>Total</span><strong id="totalCount">0</strong></div>
+            <div class="stat"><span>Pending</span><strong id="pendingCount">0</strong></div>
+            <div class="stat"><span>Done</span><strong id="completedCount">0</strong></div>
+        </div>
+
+        <div class="input-card">
+            <input type="text" id="taskInput" placeholder="What needs to be done?">
+            <div class="input-row">
+                <div class="field">
+                    <label>Start</label>
+                    <input type="date" id="startDate">
+                </div>
+                <div class="field">
+                    <label>End</label>
+                    <input type="date" id="endDate">
+                </div>
+                <div class="field">
+                    <label>Priority</label>
+                    <select id="priorityInput">
+                        <option value="3">High</option>
+                        <option value="2">Medium</option>
+                        <option value="1" selected>Low</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="addTask()" class="btn-add">Add Task</button>
+        </div>
+
+        <div class="sort-section">
+            <label>Sort by:</label>
+            <select id="sortSelect" onchange="renderTasks()">
+                <option value="end">Deadline</option>
+                <option value="start">Start Date</option>
+                <option value="priority">Priority Level</option>
+            </select>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
